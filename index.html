@@ -1,0 +1,1729 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Munchly | Food Delivery</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+</head>
+<body>
+
+    <!-- Main Navbar -->
+    <nav class="navbar" id="navbar">
+        <div class="logo" onclick="goBackToHome()">Munch<span>ly</span></div>
+        <div class="nav-links">
+            <a href="#" class="nav-offers" id="offers-nav-btn"><i class="ph ph-tag"></i> Offers</a>
+            <a href="#" class="nav-help" id="help-nav-btn"><i class="ph ph-question"></i> Help</a>
+            <a href="#" class="nav-account" id="account-btn"><i class="ph ph-user"></i> <span id="account-text">Sign In</span></a>
+            <div class="cart-icon" id="cart-icon-btn">
+                <i class="ph ph-shopping-cart"></i>
+                <span class="badge" id="cart-badge">0</span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Page -->
+    <div id="main-page" class="page-view active">
+        <!-- Hero Section -->
+        <header class="hero">
+            <div class="hero-content">
+                <span class="hero-kicker"><i class="ph ph-sparkle"></i> GOOD FOOD, GOOD MOOD</span>
+                <h1>Your next favorite meal is just a bite away.</h1>
+                <p>Local favorites, made fresh and delivered straight to your door.</p>
+                <div class="search-container">
+                    <input type="text" placeholder="Search restaurants, cuisines, or dishes..." id="search-input">
+                    <button id="search-btn">Find Food</button>
+                </div>
+            </div>
+            <div class="hero-visual">
+                <img src="p2.png" alt="Freshly baked pepperoni pizza">
+                <div class="hero-photo-note"><i class="ph ph-clock-countdown"></i><span><strong>Made fresh</strong><small>Delivered with care</small></span></div>
+                <span class="hero-photo-sparkle" aria-hidden="true"><i class="ph ph-sparkle"></i></span>
+            </div>
+        </header>
+
+        <!-- Quick Stats -->
+        <section class="quick-stats">
+            <div class="stat">
+                <i class="ph ph-lightning"></i>
+                <h4>Under 30 min</h4>
+                <p>Fast delivery</p>
+            </div>
+            <div class="stat">
+                <i class="ph ph-storefront"></i>
+                <h4>500+</h4>
+                <p>Restaurants</p>
+            </div>
+            <div class="stat">
+                <i class="ph ph-shield-check"></i>
+                <h4>100%</h4>
+                <p>Safe & Secure</p>
+            </div>
+            <div class="stat">
+                <i class="ph ph-star"></i>
+                <h4>4.9/5</h4>
+                <p>User Rating</p>
+            </div>
+        </section>
+
+        <!-- Restaurant Grid -->
+        <section class="container" id="restaurants-section">
+            <div class="section-header-row">
+                <h2 class="section-title"><i class="ph ph-fire"></i> Popular Near You</h2>
+                <div class="search-status" id="search-status">
+                    <span id="search-status-text"></span>
+                    <button type="button" class="search-reset-btn" onclick="resetSearch()">Show All</button>
+                </div>
+            </div>
+            <div class="restaurant-grid" id="restaurant-grid">
+                <!-- Pizza Heaven -->
+                <div class="card restaurant-card" data-restaurant="pizza-heaven">
+                    <div class="card-img" style="background-image: url('p2.png');"></div>
+                    <div class="card-badge">Popular</div>
+                    <div class="card-content">
+                        <h3>Pizza Heaven</h3>
+                        <p class="cuisine"><i class="ph ph-fork-knife"></i> Italian • Pizza</p>
+                        <div class="card-footer">
+                            <span class="rating"><i class="ph ph-star-fill"></i> 4.8</span>
+                            <span class="time"><i class="ph ph-clock"></i> 20-30 min</span>
+                        </div>
+                        <button class="view-menu-btn" onclick="viewRestaurant('pizza-heaven')">View Menu</button>
+                    </div>
+                </div>
+
+                <!-- Green Bowl -->
+                <div class="card restaurant-card" data-restaurant="green-bowl">
+                    <div class="card-img" style="background-image: url('g2.png');"></div>
+                    <div class="card-badge healthy">Healthy</div>
+                    <div class="card-content">
+                        <h3>Green Bowl</h3>
+                        <p class="cuisine"><i class="ph ph-leaf"></i> Healthy • Salads</p>
+                        <div class="card-footer">
+                            <span class="rating"><i class="ph ph-star-fill"></i> 4.5</span>
+                            <span class="time"><i class="ph ph-clock"></i> 15-25 min</span>
+                        </div>
+                        <button class="view-menu-btn" onclick="viewRestaurant('green-bowl')">View Menu</button>
+                    </div>
+                </div>
+
+                <!-- Burger Kingo -->
+                <div class="card restaurant-card" data-restaurant="burger-kingo">
+                    <div class="card-img" style="background-image: url('burger-kingo.jpg');"></div>
+                    <div class="card-badge burger">New</div>
+                    <div class="card-content">
+                        <h3>Burger Kingo</h3>
+                        <p class="cuisine"><i class="ph ph-fire"></i> American • Burgers</p>
+                        <div class="card-footer">
+                            <span class="rating"><i class="ph ph-star-fill"></i> 4.2</span>
+                            <span class="time"><i class="ph ph-clock"></i> 30-45 min</span>
+                        </div>
+                        <button class="view-menu-btn" onclick="viewRestaurant('burger-kingo')">View Menu</button>
+                    </div>
+                </div>
+
+                <!-- Spice Curry House -->
+                <div class="card restaurant-card" data-restaurant="spice-curry">
+                    <div class="card-img" style="background-image: url('s1.png');"></div>
+                    <div class="card-badge trending">Trending</div>
+                    <div class="card-content">
+                        <h3>Spice Curry House</h3>
+                        <p class="cuisine"><i class="ph ph-fire"></i> Indian • Curry • Biryani</p>
+                        <div class="card-footer">
+                            <span class="rating"><i class="ph ph-star-fill"></i> 4.7</span>
+                            <span class="time"><i class="ph ph-clock"></i> 25-35 min</span>
+                        </div>
+                        <button class="view-menu-btn" onclick="viewRestaurant('spice-curry')">View Menu</button>
+                    </div>
+                </div>
+
+                <!-- Sushi Dreams -->
+                <div class="card restaurant-card" data-restaurant="sushi-dreams">
+                    <div class="card-img" style="background-image: url('sush.png');"></div>
+                    <div class="card-badge premium">Premium</div>
+                    <div class="card-content">
+                        <h3>Sushi Dreams</h3>
+                        <p class="cuisine"><i class="ph ph-fish"></i> Japanese • Sushi • Ramen</p>
+                        <div class="card-footer">
+                            <span class="rating"><i class="ph ph-star-fill"></i> 4.9</span>
+                            <span class="time"><i class="ph ph-clock"></i> 35-40 min</span>
+                        </div>
+                        <button class="view-menu-btn" onclick="viewRestaurant('sushi-dreams')">View Menu</button>
+                    </div>
+                </div>
+
+                <!-- Taco Fiesta -->
+                <div class="card restaurant-card" data-restaurant="taco-fiesta">
+                    <div class="card-img" style="background-image: url('t2.png');"></div>
+                    <div class="card-badge fusion">Fusion</div>
+                    <div class="card-content">
+                        <h3>Taco Fiesta</h3>
+                        <p class="cuisine"><i class="ph ph-flame"></i> Mexican • Street Food • Tacos</p>
+                        <div class="card-footer">
+                            <span class="rating"><i class="ph ph-star-fill"></i> 4.6</span>
+                            <span class="time"><i class="ph ph-clock"></i> 15-20 min</span>
+                        </div>
+                        <button class="view-menu-btn" onclick="viewRestaurant('taco-fiesta')">View Menu</button>
+                    </div>
+                </div>
+
+                <!-- Grilled Perfection -->
+                <div class="card restaurant-card" data-restaurant="grilled-perfection">
+                    <div class="card-img" style="background-image: url('grill.png');"></div>
+                    <div class="card-badge ultimate">Ultimate</div>
+                    <div class="card-content">
+                        <h3>Grilled Perfection</h3>
+                        <p class="cuisine"><i class="ph ph-flame"></i> BBQ • Steaks • Grilled</p>
+                        <div class="card-footer">
+                            <span class="rating"><i class="ph ph-star-fill"></i> 4.8</span>
+                            <span class="time"><i class="ph ph-clock"></i> 25-35 min</span>
+                        </div>
+                        <button class="view-menu-btn" onclick="viewRestaurant('grilled-perfection')">View Menu</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Features Section -->
+        <section class="features">
+            <h2><i class="ph ph-sparkle"></i> Why Choose Munchly?</h2>
+            <div class="features-grid">
+                <div class="feature" data-animate="fade-in">
+                    <div class="feature-icon"><i class="ph ph-lightning"></i></div>
+                    <h4>Lightning Fast Delivery</h4>
+                    <p>Get your food delivered hot and fresh in under 30 minutes guaranteed.</p>
+                </div>
+                <div class="feature" data-animate="fade-in">
+                    <div class="feature-icon"><i class="ph ph-storefront"></i></div>
+                    <h4>Top Local Restaurants</h4>
+                    <p>Choose from hundreds of top-rated restaurants and diverse cuisines.</p>
+                </div>
+                <div class="feature" data-animate="fade-in">
+                    <div class="feature-icon"><i class="ph ph-credit-card"></i></div>
+                    <h4>Secure Payments</h4>
+                    <p>Pay easily and securely with multiple payment options and cashback.</p>
+                </div>
+                <div class="feature" data-animate="fade-in">
+                    <div class="feature-icon"><i class="ph ph-star"></i></div>
+                    <h4>Trusted Reviews</h4>
+                    <p>Read real reviews and ratings from thousands of happy customers.</p>
+                </div>
+                <div class="feature" data-animate="fade-in">
+                    <div class="feature-icon"><i class="ph ph-gift"></i></div>
+                    <h4>Amazing Offers</h4>
+                    <p>Get exclusive deals, discounts and loyalty rewards on every order.</p>
+                </div>
+                <div class="feature" data-animate="fade-in">
+                    <div class="feature-icon"><i class="ph ph-phone"></i></div>
+                    <h4>24/7 Support</h4>
+                    <p>Our dedicated customer support team is always ready to help you.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Testimonials Section -->
+        <section class="testimonials">
+            <h2>What Our Customers Say</h2>
+            <div class="testimonial-grid">
+                <div class="testimonial" data-animate="slide-in-left">
+                    <div class="testimonial-header">
+                        <div class="customer-avatar">AK</div>
+                        <div class="customer-info">
+                            <p class="customer-name">Alex Kumar</p>
+                            <div class="rating-stars">
+                                <i class="ph ph-star-fill"></i><i class="ph ph-star-fill"></i><i class="ph ph-star-fill"></i><i class="ph ph-star-fill"></i><i class="ph ph-star-fill"></i>
+                            </div>
+                        </div>
+                    </div>
+                    <p>"Munchly is my go-to for fast, tasty meals! The delivery is always on time."</p>
+                </div>
+                <div class="testimonial" data-animate="slide-in-up">
+                    <div class="testimonial-header">
+                        <div class="customer-avatar">PJ</div>
+                        <div class="customer-info">
+                            <p class="customer-name">Priya Joshi</p>
+                            <div class="rating-stars">
+                                <i class="ph ph-star-fill"></i><i class="ph ph-star-fill"></i><i class="ph ph-star-fill"></i><i class="ph ph-star-fill"></i><i class="ph ph-star-fill"></i>
+                            </div>
+                        </div>
+                    </div>
+                    <p>"Great variety and competitive prices. The app is super easy to use!"</p>
+                </div>
+                <div class="testimonial" data-animate="slide-in-right">
+                    <div class="testimonial-header">
+                        <div class="customer-avatar">JD</div>
+                        <div class="customer-info">
+                            <p class="customer-name">John Doe</p>
+                            <div class="rating-stars">
+                                <i class="ph ph-star-fill"></i><i class="ph ph-star-fill"></i><i class="ph ph-star-fill"></i><i class="ph ph-star-fill"></i><i class="ph ph-star-fill"></i>
+                            </div>
+                        </div>
+                    </div>
+                    <p>"Best food delivery service in town. Every order is perfect and hot!"</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- App Download Section -->
+        <section class="app-download">
+            <h2>Get the Munchly App</h2>
+            <p>Order food on the go with exclusive app-only deals!</p>
+            <div class="app-buttons">
+                <a href="#" class="app-btn playstore" onclick="event.preventDefault(); showToast('Mobile apps coming soon!');"><i class="ph ph-google-play-logo"></i> Google Play</a>
+                <a href="#" class="app-btn appstore" onclick="event.preventDefault(); showToast('Mobile apps coming soon!');"><i class="ph ph-apple-logo"></i> App Store</a>
+            </div>
+        </section>
+    </div>
+
+    <!-- Sign In / Create Account Page -->
+    <div id="signin-page" class="page-view">
+        <div class="auth-container">
+            <div class="auth-card">
+                <div class="auth-header">
+                    <i class="ph ph-arrow-left" onclick="goBackToHome()" style="cursor: pointer; font-size: 1.5rem;"></i>
+                    <h2 id="auth-title">Sign In</h2>
+                </div>
+
+                <div class="auth-tabs">
+                    <button type="button" class="auth-tab active" id="tab-signin" onclick="switchAuthMode('signin')">Sign In</button>
+                    <button type="button" class="auth-tab" id="tab-signup" onclick="switchAuthMode('signup')">Create Account</button>
+                </div>
+
+                <div id="auth-error" class="form-error"></div>
+
+                <form id="signin-form" class="auth-form">
+                    <div class="form-group">
+                        <label for="signin-email">Email Address</label>
+                        <input type="email" id="signin-email" placeholder="Enter your email" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="signin-password">Password</label>
+                        <input type="password" id="signin-password" placeholder="Enter your password" required>
+                    </div>
+                    <label class="checkbox-label">
+                        <input type="checkbox" id="keep-signed-in" checked>
+                        <span>Keep me signed in</span>
+                    </label>
+                    <button type="submit" class="auth-btn">Sign In</button>
+                </form>
+
+                <form id="signup-form" class="auth-form" style="display: none;">
+                    <div class="form-group">
+                        <label for="signup-name">Full Name</label>
+                        <input type="text" id="signup-name" placeholder="Enter your full name" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="signup-email">Email Address</label>
+                        <input type="email" id="signup-email" placeholder="Enter your email" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="signup-phone">Phone Number</label>
+                        <input type="tel" id="signup-phone" placeholder="Enter your phone number">
+                    </div>
+                    <div class="form-group">
+                        <label for="signup-password">Password</label>
+                        <input type="password" id="signup-password" placeholder="At least 4 characters" minlength="4" required>
+                    </div>
+                    <button type="submit" class="auth-btn">Create Account</button>
+                </form>
+
+                <div class="auth-links">
+                    <a href="#" onclick="event.preventDefault(); openSupportPage();">Need help signing in?</a> •
+                    <a href="#" onclick="event.preventDefault(); switchAuthMode(authMode === 'signin' ? 'signup' : 'signin');" id="auth-switch-link">Create account</a>
+                </div>
+                <div class="social-login">
+                    <p>Or continue with</p>
+                    <div class="social-buttons">
+                        <button type="button" class="social-btn google" onclick="showToast('Please sign in or create an account with email.')"><i class="ph ph-google-logo"></i> Google</button>
+                        <button type="button" class="social-btn facebook" onclick="showToast('Please sign in or create an account with email.')"><i class="ph ph-facebook-logo"></i> Facebook</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Profile Page -->
+    <div id="profile-page" class="page-view">
+        <div class="profile-container">
+            <div class="profile-header">
+                <i class="ph ph-arrow-left" onclick="goBackToHome()" style="cursor: pointer; font-size: 1.5rem;"></i>
+                <h2>My Profile</h2>
+            </div>
+            <div class="profile-card">
+                <div class="profile-avatar">
+                    <span id="profile-initials">JD</span>
+                </div>
+                <h3 id="profile-name">John Doe</h3>
+                <p id="profile-email">john@example.com</p>
+            </div>
+            <div class="profile-menu">
+                <div class="menu-item" onclick="openOrdersPage()"><i class="ph ph-list"></i> <span>My Orders</span></div>
+                <div class="menu-item" onclick="openAddressesPage()"><i class="ph ph-map-pin"></i> <span>Saved Addresses</span></div>
+                <div class="menu-item" onclick="openFavoritesPage()"><i class="ph ph-bookmark"></i> <span>Favorites</span></div>
+                <div class="menu-item" onclick="openOffersPage()"><i class="ph ph-wallet"></i> <span>Wallet & Offers</span></div>
+                <div class="menu-item" onclick="openSupportPage()"><i class="ph ph-chat-dots"></i> <span>Support</span></div>
+                <div class="menu-item" onclick="logout()" style="color: #6d28d9;"><i class="ph ph-sign-out"></i> <span>Sign Out</span></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- My Orders Page -->
+    <div id="orders-page" class="page-view">
+        <div class="subpage-container">
+            <div class="subpage-header">
+                <i class="ph ph-arrow-left" onclick="openProfileOrHome()" style="cursor: pointer; font-size: 1.5rem;"></i>
+                <h2>My Orders</h2>
+            </div>
+            <div id="orders-list"></div>
+        </div>
+    </div>
+
+    <!-- Saved Addresses Page -->
+    <div id="addresses-page" class="page-view">
+        <div class="subpage-container">
+            <div class="subpage-header">
+                <i class="ph ph-arrow-left" onclick="openProfileOrHome()" style="cursor: pointer; font-size: 1.5rem;"></i>
+                <h2>Saved Addresses</h2>
+            </div>
+            <div id="addresses-list"></div>
+            <div class="panel-card">
+                <h3 style="margin-bottom: 15px;">Add New Address</h3>
+                <div id="address-error" class="form-error"></div>
+                <form id="add-address-form" class="address-form">
+                    <input type="text" id="addr-label" placeholder="Label (e.g. Home, Work)" value="Home" required>
+                    <input type="text" id="addr-name" placeholder="Full Name" required>
+                    <input type="tel" id="addr-phone" placeholder="Phone Number" required>
+                    <input type="text" id="addr-street" placeholder="Delivery Address" required>
+                    <input type="text" id="addr-apt" placeholder="Apartment / House No." required>
+                    <button type="submit" class="place-order-btn">Save Address</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Favorites Page -->
+    <div id="favorites-page" class="page-view">
+        <div class="subpage-container">
+            <div class="subpage-header">
+                <i class="ph ph-arrow-left" onclick="openProfileOrHome()" style="cursor: pointer; font-size: 1.5rem;"></i>
+                <h2>Favorite Restaurants</h2>
+            </div>
+            <div id="favorites-list" class="restaurant-grid"></div>
+        </div>
+    </div>
+
+    <!-- Offers & Wallet Page -->
+    <div id="offers-page" class="page-view">
+        <div class="subpage-container">
+            <div class="subpage-header">
+                <i class="ph ph-arrow-left" onclick="goBackToHome()" style="cursor: pointer; font-size: 1.5rem;"></i>
+                <h2>Available Offers & Promo Codes</h2>
+            </div>
+            <div id="offers-list"></div>
+        </div>
+    </div>
+
+    <!-- Support Page -->
+    <div id="support-page" class="page-view">
+        <div class="subpage-container">
+            <div class="subpage-header">
+                <i class="ph ph-arrow-left" onclick="openProfileOrHome()" style="cursor: pointer; font-size: 1.5rem;"></i>
+                <h2>Customer Support</h2>
+            </div>
+            <div class="panel-card">
+                <h3 style="margin-bottom: 15px;">Send Us a Message</h3>
+                <div id="support-feedback" class="form-success"></div>
+                <div id="support-error" class="form-error"></div>
+                <form id="support-form" class="address-form">
+                    <input type="text" id="support-name" placeholder="Your Name" required>
+                    <input type="email" id="support-email" placeholder="Your Email" required>
+                    <input type="text" id="support-subject" placeholder="Subject (e.g. Order issue, Payment help)" required>
+                    <textarea id="support-message" rows="4" placeholder="Describe how we can help..." required style="padding: 12px 15px; border: 2px solid #eee; border-radius: 10px; font-size: 1rem; font-family: inherit;"></textarea>
+                    <button type="submit" class="place-order-btn">Submit Ticket</button>
+                </form>
+            </div>
+            <div id="support-tickets-list"></div>
+        </div>
+    </div>
+
+    <!-- Cart Page -->
+    <div id="cart-page" class="page-view">
+        <div class="cart-container">
+            <div class="cart-header">
+                <i class="ph ph-arrow-left" onclick="goBackToHome()" style="cursor: pointer; font-size: 1.5rem;"></i>
+                <h2>My Cart</h2>
+            </div>
+            <div id="empty-cart" class="empty-cart">
+                <i class="ph ph-shopping-cart-x"></i>
+                <h3>Your cart is empty</h3>
+                <p>Add delicious items to get started!</p>
+                <button class="browse-btn" onclick="goBackToHome()">Browse Restaurants</button>
+            </div>
+            <div id="cart-items" class="cart-items" style="display: none;"></div>
+            <div id="cart-summary" class="cart-summary" style="display: none;">
+                <div class="summary-row"><span>Subtotal</span> <span id="subtotal">₹0</span></div>
+                <div class="summary-row"><span>Delivery Fee</span> <span id="delivery-fee">₹50</span></div>
+                <div class="summary-row discount"><span>Discount</span> <span id="discount">₹0</span></div>
+                <div class="summary-row total"><span>Total</span> <span id="total">₹0</span></div>
+                <button class="checkout-btn" onclick="goToCheckout()">Proceed to Checkout</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Checkout Page -->
+    <div id="checkout-page" class="page-view">
+        <div class="checkout-container">
+            <div class="checkout-header">
+                <i class="ph ph-arrow-left" onclick="goToCart()" style="cursor: pointer; font-size: 1.5rem;"></i>
+                <h2>Checkout</h2>
+            </div>
+            <div class="checkout-content">
+                <div class="checkout-section">
+                    <h3><i class="ph ph-map-pin"></i> Delivery Address</h3>
+                    <div id="saved-addresses-picker" class="saved-addr-pills"></div>
+                    <div class="address-form">
+                        <input type="text" placeholder="Full Name" id="customer-name" required>
+                        <input type="tel" placeholder="Phone Number" id="customer-phone" required>
+                        <input type="text" placeholder="Delivery Address" id="customer-address" required>
+                        <input type="text" placeholder="Apartment/House No." id="customer-apt" required>
+                    </div>
+                    <label class="save-addr-checkbox" id="save-address-wrap" style="display: none;">
+                        <input type="checkbox" id="save-address-checkbox">
+                        <span>Save this address to my profile</span>
+                    </label>
+                </div>
+                <div class="checkout-section">
+                    <h3><i class="ph ph-credit-card"></i> Payment Method</h3>
+                    <div class="payment-options">
+                        <label class="payment-option"><input type="radio" name="payment" value="card" checked> <span><i class="ph ph-credit-card"></i> Credit/Debit Card</span></label>
+                        <label class="payment-option"><input type="radio" name="payment" value="wallet"> <span><i class="ph ph-wallet"></i> Digital Wallet</span></label>
+                        <label class="payment-option"><input type="radio" name="payment" value="cod"> <span><i class="ph ph-money"></i> Cash on Delivery</span></label>
+                    </div>
+                </div>
+                <div class="checkout-section">
+                    <h3><i class="ph ph-tag"></i> Promo Code</h3>
+                    <div class="promo-input">
+                        <input type="text" placeholder="Enter promo code (SAVE20, WELCOME10, FREEDEL)" id="promo-code">
+                        <button type="button" onclick="applyPromo()">Apply</button>
+                    </div>
+                    <div id="promo-feedback" class="promo-applied-note"></div>
+                </div>
+                <div class="order-summary">
+                    <h4>Order Summary</h4>
+                    <div id="checkout-summary"></div>
+                </div>
+                <button class="place-order-btn" onclick="placeOrder()">Place Order</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Order Success Page -->
+    <div id="success-page" class="page-view">
+        <div class="success-container">
+            <div class="success-icon"><i class="ph ph-check-circle"></i></div>
+            <h2>Order Placed Successfully!</h2>
+            <p id="order-id">Order ID: #12345</p>
+            <div class="success-details">
+                <div class="detail"><i class="ph ph-clock"></i> <span>Delivery in 30-40 mins</span></div>
+                <div class="detail"><i class="ph ph-receipt"></i> <span id="order-total-text">Total Paid: ₹0</span></div>
+                <div class="detail"><i class="ph ph-map-pin"></i> <span>Order saved in your history</span></div>
+            </div>
+            <div class="success-actions">
+                <button class="track-btn" onclick="openOrdersPage()">View My Orders</button>
+                <button class="btn-secondary" style="padding: 14px 30px; border-radius: 25px; font-size: 1rem;" onclick="goBackToHome()">Back to Home</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- About Us Page -->
+    <div id="about-page" class="page-view">
+        <div class="container" style="max-width: 900px; margin-top: 40px; padding: 40px 20px;">
+            <h1 style="color: #6d28d9; margin-bottom: 30px; text-align: center;">About Munchly</h1>
+            <div style="background: white; padding: 30px; border-radius: 12px; box-shadow: 0 2px 10px rgba(0,0,0,0.1);">
+                <h2 style="color: #2f3542; margin-bottom: 15px;">Who We Are</h2>
+                <p style="line-height: 1.8; color: #57606f; margin-bottom: 20px;">Munchly is your ultimate food delivery partner, committed to bringing delicious meals from your favorite restaurants straight to your doorstep. Established in 2025, we've been serving food lovers with speed, quality, and reliability.</p>
+
+                <h2 style="color: #2f3542; margin-bottom: 15px; margin-top: 30px;">Our Mission</h2>
+                <p style="line-height: 1.8; color: #57606f; margin-bottom: 20px;">We aim to connect hungry customers with amazing restaurants in their locality, ensuring fast delivery and exceptional service every single time.</p>
+
+                <h2 style="color: #2f3542; margin-bottom: 15px; margin-top: 30px;">Why Choose Us?</h2>
+                <ul style="color: #57606f; line-height: 1.8; margin-bottom: 20px;">
+                    <li>✓ 30-minute delivery guarantee</li>
+                    <li>✓ Wide variety of cuisines</li>
+                    <li>✓ Trusted restaurants and authentic food</li>
+                    <li>✓ Real-time order tracking</li>
+                    <li>✓ Secure payment options</li>
+                    <li>✓ 24/7 customer support</li>
+                </ul>
+
+                <button onclick="navigateToMain()" style="background: #6d28d9; color: white; border: none; padding: 12px 30px; border-radius: 6px; cursor: pointer; font-size: 16px; margin-top: 20px;">Back to Home</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Contact Us Page -->
+    <div id="contact-page" class="page-view">
+        <div class="container" style="max-width: 900px; margin-top: 40px; padding: 40px 20px;">
+            <h1 style="color: #6d28d9; margin-bottom: 30px; text-align: center;">Contact Us</h1>
+            <div style="background: white; padding: 30px; border-radius: 12px; box-shadow: 0 2px 10px rgba(0,0,0,0.1);">
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 30px; margin-bottom: 30px;">
+                    <div>
+                        <h3 style="color: #6d28d9; margin-bottom: 10px;">📞 Phone</h3>
+                        <p style="color: #57606f;">+91-1800-MUNCHLY (1800-6862459)</p>
+                    </div>
+                    <div>
+                        <h3 style="color: #6d28d9; margin-bottom: 10px;">📧 Email</h3>
+                        <p style="color: #57606f;">support@munchly.com</p>
+                    </div>
+                </div>
+
+                <div style="margin-bottom: 30px;">
+                    <h3 style="color: #6d28d9; margin-bottom: 10px;">📍 Address</h3>
+                    <p style="color: #57606f;">Munchly Headquarters<br>Food Hub Tower, Sector 12<br>Tech City, 201301</p>
+                </div>
+
+                <div style="margin-bottom: 30px;">
+                    <h3 style="color: #6d28d9; margin-bottom: 10px;">🕐 Business Hours</h3>
+                    <p style="color: #57606f;">Monday - Friday: 9:00 AM - 6:00 PM<br>Saturday - Sunday: 10:00 AM - 5:00 PM</p>
+                </div>
+
+                <div style="display: flex; gap: 12px; flex-wrap: wrap;">
+                    <button onclick="navigateToMain()" style="background: #6d28d9; color: white; border: none; padding: 12px 30px; border-radius: 6px; cursor: pointer; font-size: 16px;">Back to Home</button>
+                    <button onclick="openSupportPage()" class="btn-secondary" style="padding: 12px 24px; border-radius: 6px; font-size: 16px;">Open Support Ticket</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- FAQ Page -->
+    <div id="faq-page" class="page-view">
+        <div class="container" style="max-width: 900px; margin-top: 40px; padding: 40px 20px;">
+            <h1 style="color: #6d28d9; margin-bottom: 30px; text-align: center;">Frequently Asked Questions</h1>
+            <div style="background: white; padding: 30px; border-radius: 12px; box-shadow: 0 2px 10px rgba(0,0,0,0.1);">
+                <div style="margin-bottom: 25px;">
+                    <h3 style="color: #6d28d9; cursor: pointer;" onclick="toggleFAQ(this)">❓ How long does delivery take?</h3>
+                    <p style="color: #57606f; display: none; margin-top: 10px;">We guarantee delivery within 30 minutes of order placement. In peak hours, it may take up to 45 minutes.</p>
+                </div>
+                <hr>
+                <div style="margin-bottom: 25px;">
+                    <h3 style="color: #6d28d9; cursor: pointer;" onclick="toggleFAQ(this)">❓ What payment methods do you accept?</h3>
+                    <p style="color: #57606f; display: none; margin-top: 10px;">We accept all major credit/debit cards, digital wallets, and cash on delivery options.</p>
+                </div>
+                <hr>
+                <div style="margin-bottom: 25px;">
+                    <h3 style="color: #6d28d9; cursor: pointer;" onclick="toggleFAQ(this)">❓ Can I modify or cancel my order after placing it?</h3>
+                    <p style="color: #57606f; display: none; margin-top: 10px;">You can cancel confirmed orders directly from your My Orders page or contact our support team.</p>
+                </div>
+                <hr>
+                <div style="margin-bottom: 25px;">
+                    <h3 style="color: #6d28d9; cursor: pointer;" onclick="toggleFAQ(this)">❓ What if my food arrives cold or incorrect?</h3>
+                    <p style="color: #57606f; display: none; margin-top: 10px;">We offer 100% refund or replacement. Submit a support ticket right from your profile for quick resolution.</p>
+                </div>
+                <hr>
+                <div style="margin-bottom: 25px;">
+                    <h3 style="color: #6d28d9; cursor: pointer;" onclick="toggleFAQ(this)">❓ Do you have a loyalty program or promo codes?</h3>
+                    <p style="color: #57606f; display: none; margin-top: 10px;">Yes! Try promo codes SAVE20, WELCOME10, FLAT50, or FREEDEL at checkout.</p>
+                </div>
+
+                <div style="display: flex; gap: 12px; flex-wrap: wrap; margin-top: 20px;">
+                    <button onclick="navigateToMain()" style="background: #6d28d9; color: white; border: none; padding: 12px 30px; border-radius: 6px; cursor: pointer; font-size: 16px;">Back to Home</button>
+                    <button onclick="openSupportPage()" class="btn-secondary" style="padding: 12px 24px; border-radius: 6px; font-size: 16px;">Contact Support</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Restaurant Menu Page -->
+    <div id="restaurant-menu-page" class="page-view restaurant-menu-view"></div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-section">
+                <h4>Munchly</h4>
+                <p>Fast, reliable food delivery service connecting you with your favorite restaurants. Order now and enjoy delicious meals at your doorstep!</p>
+            </div>
+            <div class="footer-section">
+                <h4>Quick Links</h4>
+                <ul>
+                    <li><a href="#" onclick="event.preventDefault(); navigateToFooter('about-page')">About Us</a></li>
+                    <li><a href="#" onclick="event.preventDefault(); navigateToFooter('contact-page')">Contact Us</a></li>
+                    <li><a href="#" onclick="event.preventDefault(); navigateToFooter('faq-page')">FAQs</a></li>
+                    <li><a href="#" onclick="event.preventDefault(); openOffersPage()">Offers</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h4>Support & Account</h4>
+                <ul>
+                    <li><a href="#" onclick="event.preventDefault(); openOrdersPage()">My Orders</a></li>
+                    <li><a href="#" onclick="event.preventDefault(); openSupportPage()">Customer Support</a></li>
+                    <li><a href="#" onclick="event.preventDefault(); navigateToMain()">Home</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 Munchly. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script>
+        // App State
+        let cart = JSON.parse(localStorage.getItem('munchly_cart')) || JSON.parse(localStorage.getItem('quickbite_cart')) || [];
+        let user = JSON.parse(localStorage.getItem('munchly_user')) || JSON.parse(localStorage.getItem('quickbite_user')) || null;
+        let authToken = localStorage.getItem('munchly_token') || localStorage.getItem('quickbite_token') || null;
+        let authMode = 'signin';
+        let appliedPromo = null;
+        let restaurantsCache = [];
+        let savedAddressesCache = [];
+
+        const LOCAL_RESTAURANT_PHOTOS = {
+            'pizza-heaven': 'p2.png',
+            'green-bowl': 'g2.png',
+            'burger-kingo': 'burger-kingo.jpg',
+            'spice-curry': 's1.png',
+            'sushi-dreams': 'sush.png',
+            'taco-fiesta': 't2.png',
+            'grilled-perfection': 'grill.png'
+        };
+        const LOCAL_MENU_PHOTOS = {
+            1: 'margherita-pizza.svg',
+            6: 'g2.png',
+            8: 'g2.png',
+            9: 'g2.png',
+            10: 's5.png',
+            11: 'b2.png',
+            13: 'b2.png',
+            26: 't2.png'
+        };
+
+        // Fallback Menu Data (kept synced with SQLite backend)
+        const menuData = {
+            'pizza-heaven': [
+                { id: 1, name: 'Margherita Pizza', price: 299, img: 'margherita-pizza.svg' },
+                { id: 2, name: 'Pepperoni Delight', price: 349, img: 'p2.png' },
+                { id: 3, name: 'Veggie Supreme', price: 329, img: 'p3.png' },
+                { id: 4, name: 'BBQ Chicken', price: 399, img: 'p4.png' },
+                { id: 5, name: 'Garlic Bread', price: 149, img: 'p5.png' }
+            ],
+            'green-bowl': [
+                { id: 6, name: 'Greek Salad', price: 249, img: 'g2.png' },
+                { id: 7, name: 'Caesar Salad', price: 279, img: 'g2.png' },
+                { id: 8, name: 'Protein Bowl', price: 349, img: 'g2.png' },
+                { id: 9, name: 'Quinoa Mix', price: 299, img: 'g2.png' },
+                { id: 10, name: 'Fresh Juice', price: 99, img: 's5.png' }
+            ],
+            'burger-kingo': [
+                { id: 11, name: 'Classic Burger', price: 199, img: 'b2.png' },
+                { id: 12, name: 'Double Cheese Burger', price: 279, img: 'b2.png' },
+                { id: 13, name: 'Spicy Burger', price: 249, img: 'b2.png' },
+                { id: 14, name: 'French Fries', price: 99, img: 'b4.png' },
+                { id: 15, name: 'Vanilla Shake', price: 129, img: 'b5.png' }
+            ],
+            'spice-curry': [
+                { id: 16, name: 'Chicken Biryani', price: 349, img: 's1.png' },
+                { id: 17, name: 'Paneer Tikka', price: 299, img: 's2.png' },
+                { id: 18, name: 'Butter Chicken', price: 349, img: 's3.png' },
+                { id: 19, name: 'Naan Bread', price: 79, img: 's4.png' },
+                { id: 20, name: 'Mango Lassi', price: 89, img: 's5.png' }
+            ],
+            'sushi-dreams': [
+                { id: 21, name: 'California Roll', price: 399, img: 'd1.png' },
+                { id: 22, name: 'Salmon Sushi', price: 449, img: 'd2.png' },
+                { id: 23, name: 'Spicy Tuna Roll', price: 429, img: 'd3.png' },
+                { id: 24, name: 'Ramen Bowl', price: 349, img: 'd4.png' },
+                { id: 25, name: 'Edamame', price: 99, img: 'd5.png' }
+            ],
+            'taco-fiesta': [
+                { id: 26, name: 'Crispy Beef Tacos', price: 249, img: 't2.png' },
+                { id: 27, name: 'Grilled Chicken Tacos', price: 279, img: 't2.png' },
+                { id: 28, name: 'Fish Tacos Supreme', price: 299, img: 't3.png' },
+                { id: 29, name: 'Loaded Nachos', price: 199, img: 't4.png' },
+                { id: 30, name: 'Churros with Chocolate', price: 149, img: 't5.png' }
+            ],
+            'grilled-perfection': [
+                { id: 31, name: 'Prime Ribeye Steak', price: 699, img: 'a1.png' },
+                { id: 32, name: 'Grilled Salmon Fillet', price: 549, img: 'a2.png' },
+                { id: 33, name: 'BBQ Ribs Platter', price: 599, img: 'a3.png' },
+                { id: 34, name: 'Grilled Chicken Breast', price: 349, img: 'a4.png' },
+                { id: 35, name: 'Grilled Vegetables Mix', price: 199, img: 'a5.png' }
+            ]
+        };
+
+        // When the page is opened through a local static preview (for example
+        // VS Code Live Server), send API requests to the Express backend.
+        const API_BASE = ['localhost', '127.0.0.1'].includes(window.location.hostname) &&
+            window.location.port && window.location.port !== '8000'
+            ? 'http://localhost:8000'
+            : '';
+
+        // API Helper
+        async function apiFetch(url, options = {}) {
+            const headers = { 'Content-Type': 'application/json', ...(options.headers || {}) };
+            if (authToken) {
+                headers['Authorization'] = `Bearer ${authToken}`;
+            }
+            let response;
+            try {
+                response = await fetch(`${API_BASE}${url}`, { ...options, headers });
+            } catch (_error) {
+                throw new Error('Could not reach the Munchly server. Start it with "npm start" and open http://localhost:8000.');
+            }
+            const contentType = response.headers.get('content-type') || '';
+            const payload = contentType.includes('application/json')
+                ? await response.json()
+                : { error: `The server returned an unexpected response (${response.status}). Open the app at http://localhost:8000.` };
+
+            if (!response.ok) {
+                const err = new Error(payload.error || `Request failed (${response.status})`);
+                err.status = response.status;
+                throw err;
+            }
+            return payload;
+        }
+
+        function escapeHtml(value) {
+            return String(value ?? '')
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;')
+                .replace(/'/g, '&#39;');
+        }
+
+        function showToast(message) {
+            const toast = document.createElement('div');
+            toast.className = 'munchly-toast';
+            toast.textContent = message;
+            document.body.appendChild(toast);
+            setTimeout(() => toast.classList.add('visible'), 30);
+            setTimeout(() => {
+                toast.classList.remove('visible');
+                setTimeout(() => toast.remove(), 300);
+            }, 2400);
+        }
+
+        // Auth UI & Session Sync
+        function updateAccountButton() {
+            const accountText = document.getElementById('account-text');
+            accountText.textContent = user ? user.name.split(' ')[0] : 'Sign In';
+        }
+
+        function switchAuthMode(mode) {
+            authMode = mode;
+            const errBox = document.getElementById('auth-error');
+            errBox.classList.remove('visible');
+            errBox.textContent = '';
+            document.getElementById('tab-signin').classList.toggle('active', mode === 'signin');
+            document.getElementById('tab-signup').classList.toggle('active', mode === 'signup');
+            document.getElementById('signin-form').style.display = mode === 'signin' ? 'flex' : 'none';
+            document.getElementById('signup-form').style.display = mode === 'signup' ? 'flex' : 'none';
+            document.getElementById('auth-title').textContent = mode === 'signin' ? 'Sign In' : 'Create Account';
+            document.getElementById('auth-switch-link').textContent = mode === 'signin' ? 'Create account' : 'Already have an account? Sign in';
+        }
+
+        function showAuthError(message) {
+            const errBox = document.getElementById('auth-error');
+            errBox.textContent = message;
+            errBox.classList.add('visible');
+        }
+
+        async function syncSession() {
+            if (!authToken) {
+                if (user) {
+                    user = null;
+                    localStorage.removeItem('munchly_user');
+                    updateAccountButton();
+                }
+                return;
+            }
+            try {
+                const res = await apiFetch('/api/auth/me');
+                user = res.user;
+                localStorage.setItem('munchly_user', JSON.stringify(user));
+                updateAccountButton();
+            } catch (_err) {
+                authToken = null;
+                user = null;
+                localStorage.removeItem('munchly_token');
+                localStorage.removeItem('munchly_user');
+                updateAccountButton();
+            }
+        }
+
+        // Page Navigation
+        function showPage(pageId) {
+            document.querySelectorAll('.page-view').forEach(el => el.classList.remove('active'));
+            const target = document.getElementById(pageId);
+            if (target) target.classList.add('active');
+            window.scrollTo(0, 0);
+        }
+
+        function goBackToHome() { showPage('main-page'); }
+        function navigateToMain() { goBackToHome(); }
+        function navigateToFooter(section) { showPage(section); }
+        function openProfileOrHome() {
+            if (user) {
+                openProfilePage();
+            } else {
+                goBackToHome();
+            }
+        }
+
+        function openProfilePage() {
+            if (!user) {
+                switchAuthMode('signin');
+                showPage('signin-page');
+                return;
+            }
+            document.getElementById('profile-name').textContent = user.name;
+            document.getElementById('profile-email').textContent = user.email;
+            const initials = user.name.split(' ').filter(Boolean).map(n => n[0]).join('').toUpperCase().slice(0, 2);
+            document.getElementById('profile-initials').textContent = initials || 'QB';
+            showPage('profile-page');
+        }
+
+        function goToCart() {
+            showPage('cart-page');
+            updateCartDisplay();
+        }
+
+        async function goToCheckout() {
+            if (cart.length === 0) {
+                showToast('Add items to your cart first!');
+                return;
+            }
+            showPage('checkout-page');
+            await prepareCheckoutPage();
+        }
+
+        // Navbar Handlers
+        document.getElementById('account-btn').addEventListener('click', (e) => {
+            e.preventDefault();
+            if (user) openProfilePage();
+            else {
+                switchAuthMode('signin');
+                showPage('signin-page');
+            }
+        });
+
+        document.getElementById('offers-nav-btn').addEventListener('click', (e) => {
+            e.preventDefault();
+            openOffersPage();
+        });
+
+        document.getElementById('help-nav-btn').addEventListener('click', (e) => {
+            e.preventDefault();
+            showPage('faq-page');
+        });
+
+        document.getElementById('cart-icon-btn').addEventListener('click', goToCart);
+
+        // Sign In Form
+        document.getElementById('signin-form').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const email = document.getElementById('signin-email').value.trim();
+            const password = document.getElementById('signin-password').value;
+            try {
+                const result = await apiFetch('/api/auth/signin', {
+                    method: 'POST',
+                    body: JSON.stringify({ email, password })
+                });
+                user = result.user;
+                authToken = result.token;
+                localStorage.setItem('munchly_user', JSON.stringify(user));
+                localStorage.setItem('munchly_token', authToken);
+                updateAccountButton();
+                document.getElementById('signin-form').reset();
+                showToast(`Welcome back, ${user.name.split(' ')[0]}!`);
+                await loadRestaurants();
+                showPage('main-page');
+            } catch (error) {
+                showAuthError(error.message);
+            }
+        });
+
+        // Sign Up Form
+        document.getElementById('signup-form').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const name = document.getElementById('signup-name').value.trim();
+            const email = document.getElementById('signup-email').value.trim();
+            const phone = document.getElementById('signup-phone').value.trim();
+            const password = document.getElementById('signup-password').value;
+            try {
+                const result = await apiFetch('/api/auth/signup', {
+                    method: 'POST',
+                    body: JSON.stringify({ name, email, phone, password })
+                });
+                user = result.user;
+                authToken = result.token;
+                localStorage.setItem('munchly_user', JSON.stringify(user));
+                localStorage.setItem('munchly_token', authToken);
+                updateAccountButton();
+                document.getElementById('signup-form').reset();
+                showToast('Account created and signed in!');
+                await loadRestaurants();
+                showPage('main-page');
+            } catch (error) {
+                showAuthError(error.message);
+            }
+        });
+
+        async function logout() {
+            try {
+                if (authToken) {
+                    await apiFetch('/api/auth/signout', { method: 'POST' });
+                }
+            } catch (_e) { /* ignore network errors during signout */ }
+            user = null;
+            authToken = null;
+            appliedPromo = null;
+            savedAddressesCache = [];
+            localStorage.removeItem('munchly_user');
+            localStorage.removeItem('munchly_token');
+            cart = [];
+            localStorage.removeItem('munchly_cart');
+            updateAccountButton();
+            updateCartBadge();
+            await loadRestaurants();
+            showToast('Signed out successfully');
+            showPage('main-page');
+        }
+
+        // Restaurants & Search
+        function renderRestaurants(restaurants, searchQuery = '') {
+            const grid = document.getElementById('restaurant-grid');
+            const statusBar = document.getElementById('search-status');
+            const statusText = document.getElementById('search-status-text');
+
+            if (searchQuery) {
+                statusBar.classList.add('visible');
+                statusText.textContent = `Showing ${restaurants.length} result${restaurants.length === 1 ? '' : 's'} for "${searchQuery}"`;
+            } else {
+                statusBar.classList.remove('visible');
+            }
+
+            if (!restaurants.length) {
+                grid.innerHTML = `<div class="panel-card empty-state" style="grid-column: 1 / -1;"><h3>No restaurants found</h3><p>Try searching for pizza, tacos, biryani, burgers, or sushi.</p></div>`;
+                return;
+            }
+
+            grid.innerHTML = restaurants.map(r => `
+                <div class="card restaurant-card" data-restaurant="${escapeHtml(r.slug)}" onclick="viewRestaurant('${escapeHtml(r.slug)}')">
+                    <button type="button" class="fav-btn ${r.isFavorite ? 'active' : ''}" title="Toggle Favorite" onclick="toggleFavorite('${escapeHtml(r.slug)}', event)">
+                        <i class="ph ${r.isFavorite ? 'ph-heart-fill' : 'ph-heart'}"></i>
+                    </button>
+                    <div class="card-img" style="background-image: url('${escapeHtml(LOCAL_RESTAURANT_PHOTOS[r.slug] || r.img)}');"></div>
+                    <div class="card-badge ${escapeHtml(r.badgeClass || '')}">${escapeHtml(r.badge)}</div>
+                    <div class="card-content">
+                        <h3>${escapeHtml(r.name)}</h3>
+                        <p class="cuisine"><i class="ph ph-fork-knife"></i> ${escapeHtml(r.cuisine)}</p>
+                        <div class="card-footer">
+                            <span class="rating"><i class="ph ph-star-fill"></i> ${escapeHtml(r.rating)}</span>
+                            <span class="time"><i class="ph ph-clock"></i> ${escapeHtml(r.deliveryTime)}</span>
+                        </div>
+                        <button class="view-menu-btn" onclick="event.stopPropagation(); viewRestaurant('${escapeHtml(r.slug)}')">View Menu</button>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        async function loadRestaurants(query = '') {
+            try {
+                const url = query ? `/api/restaurants?q=${encodeURIComponent(query)}` : '/api/restaurants';
+                const data = await apiFetch(url);
+                restaurantsCache = data.restaurants;
+                renderRestaurants(restaurantsCache, query);
+            } catch (error) {
+                console.error('Failed to load restaurants:', error);
+            }
+        }
+
+        async function performSearch() {
+            const query = document.getElementById('search-input').value.trim();
+            await loadRestaurants(query);
+            document.getElementById('restaurants-section').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        async function resetSearch() {
+            document.getElementById('search-input').value = '';
+            await loadRestaurants('');
+        }
+
+        document.getElementById('search-btn').addEventListener('click', performSearch);
+        document.getElementById('search-input').addEventListener('keydown', (e) => {
+            if (e.key === 'Enter') {
+                e.preventDefault();
+                performSearch();
+            }
+        });
+
+        window.toggleFavorite = async function(slug, event) {
+            if (event) event.stopPropagation();
+            if (!user || !authToken) {
+                showToast('Please sign in to save favorites.');
+                switchAuthMode('signin');
+                showPage('signin-page');
+                return;
+            }
+            const current = restaurantsCache.find(r => r.slug === slug);
+            const isFav = current?.isFavorite;
+            try {
+                if (isFav) {
+                    await apiFetch(`/api/favorites/${encodeURIComponent(slug)}`, { method: 'DELETE' });
+                    showToast('Removed from favorites');
+                } else {
+                    await apiFetch(`/api/favorites/${encodeURIComponent(slug)}`, { method: 'POST' });
+                    showToast('Added to favorites!');
+                }
+                await loadRestaurants(document.getElementById('search-input').value.trim());
+            } catch (error) {
+                showToast(error.message);
+            }
+        };
+
+        // View Restaurant Menu (fetches from SQLite backend)
+        window.viewRestaurant = async function(restaurantId) {
+            let items = menuData[restaurantId] || [];
+            let restaurantTitle = restaurantId.replace(/-/g, ' ').toUpperCase();
+
+            try {
+                const data = await apiFetch(`/api/restaurants/${encodeURIComponent(restaurantId)}/menu`);
+                if (data?.items?.length) {
+                    items = data.items;
+                    menuData[restaurantId] = data.items;
+                }
+                if (data?.restaurant?.name) {
+                    restaurantTitle = data.restaurant.name;
+                }
+            } catch (error) {
+                console.warn('Falling back to cached menu:', error.message);
+            }
+
+            let html = `<div class="restaurant-view"><div class="restaurant-view-header"><i class="ph ph-arrow-left" onclick="goBackToHome()" style="cursor: pointer; font-size: 1.5rem;"></i><h2>${escapeHtml(restaurantTitle)}</h2></div><div class="menu-grid">`;
+
+            items.forEach(item => {
+                const image = LOCAL_MENU_PHOTOS[item.id] || item.img;
+                html += `<div class="menu-item-card"><img class="menu-item-img" src="${escapeHtml(image)}" alt="${escapeHtml(item.name)}" onerror="this.onerror=null;this.src='fallback.svg'"><div class="menu-item-body"><h4>${escapeHtml(item.name)}</h4><p class="price">₹${item.price}</p><button onclick="addToCartById(${item.id})">Add</button></div></div>`;
+            });
+
+            html += `</div></div>`;
+
+            const pageView = document.getElementById('restaurant-menu-page');
+            pageView.innerHTML = html;
+            showPage('restaurant-menu-page');
+        };
+
+        // Cart Management
+        window.addToCart = function(id, name, price) {
+            const existingItem = cart.find(item => item.id === id);
+            if (existingItem) {
+                existingItem.qty++;
+            } else {
+                cart.push({ id, name, price, qty: 1 });
+            }
+            localStorage.setItem('munchly_cart', JSON.stringify(cart));
+            updateCartBadge();
+            showToast(`${name} added to cart!`);
+        };
+
+        window.addToCartById = function(id) {
+            for (const key in menuData) {
+                const it = menuData[key].find(i => i.id === id);
+                if (it) { window.addToCart(it.id, it.name, it.price); return; }
+            }
+        };
+
+        function updateCartBadge() {
+            const totalItems = cart.reduce((sum, item) => sum + item.qty, 0);
+            document.getElementById('cart-badge').textContent = totalItems;
+        }
+
+        function computeTotals() {
+            const subtotal = cart.reduce((sum, item) => sum + item.price * item.qty, 0);
+            let deliveryFee = 50;
+            let discount = 0;
+            if (appliedPromo) {
+                deliveryFee = appliedPromo.deliveryFee ?? 50;
+                discount = appliedPromo.discount ?? 0;
+            }
+            const total = Math.max(0, subtotal + deliveryFee - discount);
+            return { subtotal, deliveryFee, discount, total };
+        }
+
+        async function revalidatePromoIfNeeded() {
+            if (!appliedPromo) return;
+            const subtotal = cart.reduce((sum, item) => sum + item.price * item.qty, 0);
+            if (subtotal === 0) {
+                appliedPromo = null;
+                return;
+            }
+            try {
+                const res = await apiFetch('/api/promo/validate', {
+                    method: 'POST',
+                    body: JSON.stringify({ code: appliedPromo.code, subtotal })
+                });
+                appliedPromo = res.promo;
+            } catch (_err) {
+                appliedPromo = null;
+                const feedback = document.getElementById('promo-feedback');
+                if (feedback) feedback.textContent = '';
+            }
+        }
+
+        function updateCartDisplay() {
+            const emptyCart = document.getElementById('empty-cart');
+            const cartItems = document.getElementById('cart-items');
+            const cartSummary = document.getElementById('cart-summary');
+
+            if (cart.length === 0) {
+                emptyCart.style.display = 'flex';
+                cartItems.style.display = 'none';
+                cartSummary.style.display = 'none';
+                appliedPromo = null;
+            } else {
+                emptyCart.style.display = 'none';
+                cartItems.style.display = 'block';
+                cartSummary.style.display = 'block';
+
+                cartItems.innerHTML = cart.map(item => `
+                    <div class="cart-item">
+                        <div class="item-info">
+                            <h4>${escapeHtml(item.name)}</h4>
+                            <p>₹${item.price} each</p>
+                        </div>
+                        <div class="item-qty">
+                            <button onclick="decreaseQty(${item.id})">-</button>
+                            <span>${item.qty}</span>
+                            <button onclick="increaseQty(${item.id})">+</button>
+                        </div>
+                        <div class="item-total">
+                            <p>₹${item.price * item.qty}</p>
+                            <button onclick="removeFromCart(${item.id})" class="remove-btn"><i class="ph ph-trash"></i></button>
+                        </div>
+                    </div>
+                `).join('');
+
+                const { subtotal, deliveryFee, discount, total } = computeTotals();
+                document.getElementById('subtotal').textContent = '₹' + subtotal;
+                document.getElementById('delivery-fee').textContent = deliveryFee === 0 ? 'FREE' : '₹' + deliveryFee;
+                document.getElementById('discount').textContent = discount > 0 ? `-₹${discount}` : '₹0';
+                document.getElementById('total').textContent = '₹' + total;
+            }
+        }
+
+        window.increaseQty = async function(id) {
+            const item = cart.find(i => i.id === id);
+            if (item) item.qty++;
+            localStorage.setItem('munchly_cart', JSON.stringify(cart));
+            await revalidatePromoIfNeeded();
+            updateCartBadge();
+            updateCartDisplay();
+        };
+
+        window.decreaseQty = async function(id) {
+            const item = cart.find(i => i.id === id);
+            if (!item) return;
+            if (item.qty > 1) {
+                item.qty--;
+            } else {
+                cart = cart.filter(i => i.id !== id);
+            }
+            localStorage.setItem('munchly_cart', JSON.stringify(cart));
+            await revalidatePromoIfNeeded();
+            updateCartBadge();
+            updateCartDisplay();
+        };
+
+        window.removeFromCart = async function(id) {
+            cart = cart.filter(item => item.id !== id);
+            localStorage.setItem('munchly_cart', JSON.stringify(cart));
+            await revalidatePromoIfNeeded();
+            updateCartBadge();
+            updateCartDisplay();
+            showToast('Item removed from cart');
+        };
+
+        // Checkout & Promo
+        async function prepareCheckoutPage() {
+            await revalidatePromoIfNeeded();
+            updateCheckoutSummary();
+
+            const saveWrap = document.getElementById('save-address-wrap');
+            const picker = document.getElementById('saved-addresses-picker');
+            picker.innerHTML = '';
+
+            if (user && authToken) {
+                saveWrap.style.display = 'flex';
+                if (!document.getElementById('customer-name').value) {
+                    document.getElementById('customer-name').value = user.name || '';
+                }
+                if (!document.getElementById('customer-phone').value && user.phone) {
+                    document.getElementById('customer-phone').value = user.phone;
+                }
+                try {
+                    const data = await apiFetch('/api/addresses');
+                    savedAddressesCache = data.addresses || [];
+                    if (savedAddressesCache.length) {
+                        picker.innerHTML = savedAddressesCache.map((addr, idx) => `
+                            <button type="button" class="addr-pill ${addr.isDefault ? 'selected' : ''}" onclick="selectCheckoutAddress('${escapeHtml(addr.id)}', this)">
+                                <strong>${escapeHtml(addr.label)}</strong>: ${escapeHtml(addr.address)}, ${escapeHtml(addr.apt)}
+                            </button>
+                        `).join('');
+                        const defaultAddr = savedAddressesCache.find(a => a.isDefault) || savedAddressesCache[0];
+                        if (defaultAddr && !document.getElementById('customer-address').value) {
+                            fillCheckoutAddress(defaultAddr);
+                        }
+                    }
+                } catch (_err) { /* ignore */ }
+            } else {
+                saveWrap.style.display = 'none';
+            }
+        }
+
+        function fillCheckoutAddress(addr) {
+            document.getElementById('customer-name').value = addr.fullName;
+            document.getElementById('customer-phone').value = addr.phone;
+            document.getElementById('customer-address').value = addr.address;
+            document.getElementById('customer-apt').value = addr.apt;
+        }
+
+        window.selectCheckoutAddress = function(id, btnEl) {
+            const addr = savedAddressesCache.find(a => a.id === id);
+            if (!addr) return;
+            fillCheckoutAddress(addr);
+            document.querySelectorAll('.addr-pill').forEach(el => el.classList.remove('selected'));
+            if (btnEl) btnEl.classList.add('selected');
+        };
+
+        function updateCheckoutSummary() {
+            let html = cart.map(item =>
+                `<div class="summary-item"><span>${escapeHtml(item.name)} × ${item.qty}</span><span>₹${item.price * item.qty}</span></div>`
+            ).join('');
+
+            const { subtotal, deliveryFee, discount, total } = computeTotals();
+            html += `<div class="summary-item"><span>Subtotal</span><span>₹${subtotal}</span></div>`;
+            html += `<div class="summary-item"><span>Delivery Fee</span><span>${deliveryFee === 0 ? 'FREE' : '₹' + deliveryFee}</span></div>`;
+            if (discount > 0 && appliedPromo) {
+                html += `<div class="summary-item" style="color: #1e8449;"><span>Promo (${escapeHtml(appliedPromo.code)})</span><span>-₹${discount}</span></div>`;
+            }
+            html += `<div class="summary-item" style="font-weight: 800; font-size: 1.1rem; border-bottom: none; color: var(--primary);"><span>Total</span><span>₹${total}</span></div>`;
+            document.getElementById('checkout-summary').innerHTML = html;
+
+            const feedback = document.getElementById('promo-feedback');
+            if (appliedPromo) {
+                document.getElementById('promo-code').value = appliedPromo.code;
+                feedback.textContent = appliedPromo.message || `Applied ${appliedPromo.code}`;
+                feedback.style.color = '#1e8449';
+            } else {
+                feedback.textContent = '';
+            }
+        }
+
+        window.applyPromo = async function() {
+            const code = document.getElementById('promo-code').value.trim().toUpperCase();
+            const feedback = document.getElementById('promo-feedback');
+            const subtotal = cart.reduce((sum, item) => sum + item.price * item.qty, 0);
+            try {
+                const res = await apiFetch('/api/promo/validate', {
+                    method: 'POST',
+                    body: JSON.stringify({ code, subtotal })
+                });
+                appliedPromo = res.promo;
+                updateCheckoutSummary();
+                showToast(res.promo.message);
+            } catch (error) {
+                appliedPromo = null;
+                updateCheckoutSummary();
+                feedback.textContent = error.message;
+                feedback.style.color = '#c0392b';
+            }
+        };
+
+        window.placeOrder = async function() {
+            const name = document.getElementById('customer-name').value.trim();
+            const phone = document.getElementById('customer-phone').value.trim();
+            const address = document.getElementById('customer-address').value.trim();
+            const apt = document.getElementById('customer-apt').value.trim();
+            const paymentMethod = document.querySelector('input[name="payment"]:checked')?.value || 'card';
+            const saveAddress = Boolean(document.getElementById('save-address-checkbox')?.checked);
+
+            if (!name || !phone || !address || !apt || cart.length === 0) {
+                showToast('Please fill all required delivery fields.');
+                return;
+            }
+
+            try {
+                const result = await apiFetch('/api/orders', {
+                    method: 'POST',
+                    body: JSON.stringify({
+                        userId: user?.id,
+                        customer: { name, phone, address, apt },
+                        items: cart,
+                        paymentMethod,
+                        promoCode: appliedPromo?.code || null,
+                        saveAddress
+                    })
+                });
+                document.getElementById('order-id').textContent = `Order ID: #${result.order.id}`;
+                document.getElementById('order-total-text').textContent = `Total: ₹${result.order.total}`;
+                cart = [];
+                appliedPromo = null;
+                localStorage.removeItem('munchly_cart');
+                updateCartBadge();
+                showPage('success-page');
+            } catch (error) {
+                showToast(error.message);
+            }
+        };
+
+        // Profile Pages: Orders, Addresses, Favorites, Offers, Support
+        window.openOrdersPage = async function() {
+            showPage('orders-page');
+            const container = document.getElementById('orders-list');
+            container.innerHTML = '<div class="panel-card empty-state">Loading your orders...</div>';
+            try {
+                const query = user?.id ? `?userId=${encodeURIComponent(user.id)}` : '';
+                const data = await apiFetch(`/api/orders${query}`);
+                const orders = data.orders || [];
+                if (!orders.length) {
+                    container.innerHTML = `<div class="panel-card empty-state"><h3>No orders yet</h3><p>Place an order to track it here.</p><br><button class="browse-btn" onclick="goBackToHome()">Browse Restaurants</button></div>`;
+                    return;
+                }
+                container.innerHTML = orders.map(o => `
+                    <div class="panel-card">
+                        <div class="order-card-header">
+                            <div>
+                                <strong>#${escapeHtml(o.id)}</strong>
+                                <div style="font-size: 0.85rem; color: #747d8c;">${new Date(o.createdAt).toLocaleString()}</div>
+                            </div>
+                            <span class="status-badge ${escapeHtml(o.status)}">${escapeHtml(o.status)}</span>
+                        </div>
+                        <div class="order-items-list">
+                            ${o.items.map(it => `<div><span>${escapeHtml(it.name)} × ${it.qty}</span><span>₹${it.price * it.qty}</span></div>`).join('')}
+                            <div><span>Delivery Fee</span><span>${o.deliveryFee === 0 ? 'FREE' : '₹' + o.deliveryFee}</span></div>
+                            ${o.discount > 0 ? `<div style="color:#1e8449;"><span>Discount (${escapeHtml(o.promoCode || '')})</span><span>-₹${o.discount}</span></div>` : ''}
+                        </div>
+                        <div style="font-size: 0.85rem; color: #747d8c;">Delivered to: ${escapeHtml(o.customer.address)}, ${escapeHtml(o.customer.apt)}</div>
+                        <div class="order-card-footer">
+                            <strong>Total: ₹${o.total}</strong>
+                            <div style="display:flex; gap:8px;">
+                                <button type="button" class="btn-primary-sm" onclick='reorderItems(${JSON.stringify(o.items)})'>Reorder</button>
+                                ${o.status === 'confirmed' && user ? `<button type="button" class="btn-danger-outline" onclick="cancelOrder('${escapeHtml(o.id)}')">Cancel</button>` : ''}
+                            </div>
+                        </div>
+                    </div>
+                `).join('');
+            } catch (error) {
+                container.innerHTML = `<div class="panel-card empty-state"><p>${escapeHtml(error.message)}</p></div>`;
+            }
+        };
+
+        window.reorderItems = function(items) {
+            items.forEach(it => {
+                const existing = cart.find(c => c.id === it.id);
+                if (existing) existing.qty += it.qty;
+                else cart.push({ id: it.id, name: it.name, price: it.price, qty: it.qty });
+            });
+            localStorage.setItem('munchly_cart', JSON.stringify(cart));
+            updateCartBadge();
+            showToast('Items added to your cart!');
+            goToCart();
+        };
+
+        window.cancelOrder = async function(orderId) {
+            try {
+                await apiFetch(`/api/orders/${encodeURIComponent(orderId)}/cancel`, { method: 'PATCH' });
+                showToast('Order cancelled');
+                await openOrdersPage();
+            } catch (error) {
+                showToast(error.message);
+            }
+        };
+
+        window.openAddressesPage = async function() {
+            if (!user || !authToken) {
+                switchAuthMode('signin');
+                showPage('signin-page');
+                return;
+            }
+            showPage('addresses-page');
+            if (!document.getElementById('addr-name').value) {
+                document.getElementById('addr-name').value = user.name || '';
+            }
+            const list = document.getElementById('addresses-list');
+            list.innerHTML = '<div class="panel-card empty-state">Loading saved addresses...</div>';
+            try {
+                const data = await apiFetch('/api/addresses');
+                const addresses = data.addresses || [];
+                if (!addresses.length) {
+                    list.innerHTML = '<div class="panel-card empty-state"><p>No saved addresses yet. Add one below.</p></div>';
+                    return;
+                }
+                list.innerHTML = addresses.map(a => `
+                    <div class="panel-card">
+                        <div class="order-card-header">
+                            <strong>${escapeHtml(a.label)} ${a.isDefault ? '<span class="status-badge confirmed">Default</span>' : ''}</strong>
+                            <div style="display:flex; gap:8px;">
+                                ${!a.isDefault ? `<button type="button" class="btn-secondary" onclick="setDefaultAddress('${escapeHtml(a.id)}')">Set Default</button>` : ''}
+                                <button type="button" class="btn-danger-outline" onclick="deleteAddress('${escapeHtml(a.id)}')">Delete</button>
+                            </div>
+                        </div>
+                        <p style="color:#57606f;">${escapeHtml(a.fullName)} • ${escapeHtml(a.phone)}</p>
+                        <p style="color:#57606f;">${escapeHtml(a.address)}, ${escapeHtml(a.apt)}</p>
+                    </div>
+                `).join('');
+            } catch (error) {
+                list.innerHTML = `<div class="panel-card empty-state"><p>${escapeHtml(error.message)}</p></div>`;
+            }
+        };
+
+        document.getElementById('add-address-form').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const errBox = document.getElementById('address-error');
+            errBox.classList.remove('visible');
+            try {
+                await apiFetch('/api/addresses', {
+                    method: 'POST',
+                    body: JSON.stringify({
+                        label: document.getElementById('addr-label').value.trim(),
+                        fullName: document.getElementById('addr-name').value.trim(),
+                        phone: document.getElementById('addr-phone').value.trim(),
+                        address: document.getElementById('addr-street').value.trim(),
+                        apt: document.getElementById('addr-apt').value.trim()
+                    })
+                });
+                document.getElementById('add-address-form').reset();
+                document.getElementById('addr-label').value = 'Home';
+                showToast('Address saved!');
+                await openAddressesPage();
+            } catch (error) {
+                errBox.textContent = error.message;
+                errBox.classList.add('visible');
+            }
+        });
+
+        window.setDefaultAddress = async function(id) {
+            try {
+                await apiFetch(`/api/addresses/${encodeURIComponent(id)}/default`, { method: 'PATCH' });
+                showToast('Default address updated');
+                await openAddressesPage();
+            } catch (error) {
+                showToast(error.message);
+            }
+        };
+
+        window.deleteAddress = async function(id) {
+            try {
+                await apiFetch(`/api/addresses/${encodeURIComponent(id)}`, { method: 'DELETE' });
+                showToast('Address deleted');
+                await openAddressesPage();
+            } catch (error) {
+                showToast(error.message);
+            }
+        };
+
+        window.openFavoritesPage = async function() {
+            if (!user || !authToken) {
+                switchAuthMode('signin');
+                showPage('signin-page');
+                return;
+            }
+            showPage('favorites-page');
+            const list = document.getElementById('favorites-list');
+            list.innerHTML = '<div class="panel-card empty-state" style="grid-column: 1 / -1;">Loading favorites...</div>';
+            try {
+                const data = await apiFetch('/api/favorites');
+                const favs = data.favorites || [];
+                if (!favs.length) {
+                    list.innerHTML = '<div class="panel-card empty-state" style="grid-column: 1 / -1;"><h3>No favorites yet</h3><p>Tap the heart icon on any restaurant card to save it here.</p></div>';
+                    return;
+                }
+                list.innerHTML = favs.map(r => `
+                    <div class="card restaurant-card">
+                        <button type="button" class="fav-btn active" onclick="removeFavoriteFromPage('${escapeHtml(r.slug)}')">
+                            <i class="ph ph-heart-fill"></i>
+                        </button>
+                        <div class="card-img" style="background-image: url('${escapeHtml(LOCAL_RESTAURANT_PHOTOS[r.slug] || r.img)}');"></div>
+                        <div class="card-badge">${escapeHtml(r.badge)}</div>
+                        <div class="card-content">
+                            <h3>${escapeHtml(r.name)}</h3>
+                            <p class="cuisine">${escapeHtml(r.cuisine)}</p>
+                            <div class="card-footer">
+                                <span class="rating"><i class="ph ph-star-fill"></i> ${escapeHtml(r.rating)}</span>
+                                <span class="time"><i class="ph ph-clock"></i> ${escapeHtml(r.deliveryTime)}</span>
+                            </div>
+                            <button class="view-menu-btn" onclick="viewRestaurant('${escapeHtml(r.slug)}')">View Menu</button>
+                        </div>
+                    </div>
+                `).join('');
+            } catch (error) {
+                list.innerHTML = `<div class="panel-card empty-state" style="grid-column: 1 / -1;"><p>${escapeHtml(error.message)}</p></div>`;
+            }
+        };
+
+        window.removeFavoriteFromPage = async function(slug) {
+            await toggleFavorite(slug);
+            await openFavoritesPage();
+        };
+
+        window.openOffersPage = async function() {
+            showPage('offers-page');
+            const list = document.getElementById('offers-list');
+            list.innerHTML = '<div class="panel-card empty-state">Loading offers...</div>';
+            try {
+                const data = await apiFetch('/api/offers');
+                const offers = data.offers || [];
+                list.innerHTML = offers.map(o => `
+                    <div class="panel-card offer-card">
+                        <div>
+                            <div class="offer-code-pill">${escapeHtml(o.code)}</div>
+                            <p style="color:#2f3542; font-weight:600;">${escapeHtml(o.description)}</p>
+                            <small style="color:#747d8c;">Min order: ₹${o.minOrder}</small>
+                        </div>
+                        <button type="button" class="btn-primary-sm" onclick="useOfferCode('${escapeHtml(o.code)}')">Use Code</button>
+                    </div>
+                `).join('');
+            } catch (error) {
+                list.innerHTML = `<div class="panel-card empty-state"><p>${escapeHtml(error.message)}</p></div>`;
+            }
+        };
+
+        window.useOfferCode = async function(code) {
+            document.getElementById('promo-code').value = code;
+            if (cart.length > 0) {
+                await goToCheckout();
+                await applyPromo();
+            } else {
+                showToast(`Code ${code} copied! Add items to your cart to apply it.`);
+                goBackToHome();
+            }
+        };
+
+        window.openSupportPage = async function() {
+            showPage('support-page');
+            document.getElementById('support-feedback').classList.remove('visible');
+            document.getElementById('support-error').classList.remove('visible');
+            if (user) {
+                document.getElementById('support-name').value = user.name || '';
+                document.getElementById('support-email').value = user.email || '';
+            }
+            const ticketsBox = document.getElementById('support-tickets-list');
+            if (user && authToken) {
+                try {
+                    const data = await apiFetch('/api/support');
+                    const tickets = data.tickets || [];
+                    if (tickets.length) {
+                        ticketsBox.innerHTML = '<h3 style="margin: 20px 0 12px;">Your Previous Tickets</h3>' + tickets.map(t => `
+                            <div class="panel-card">
+                                <div class="order-card-header">
+                                    <strong>#${escapeHtml(t.id)} — ${escapeHtml(t.subject)}</strong>
+                                    <span class="status-badge confirmed">${escapeHtml(t.status)}</span>
+                                </div>
+                                <p style="color:#57606f;">${escapeHtml(t.message)}</p>
+                                <small style="color:#747d8c;">${new Date(t.createdAt).toLocaleString()}</small>
+                            </div>
+                        `).join('');
+                    } else {
+                        ticketsBox.innerHTML = '';
+                    }
+                } catch (_err) {
+                    ticketsBox.innerHTML = '';
+                }
+            } else {
+                ticketsBox.innerHTML = '';
+            }
+        };
+
+        document.getElementById('support-form').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const okBox = document.getElementById('support-feedback');
+            const errBox = document.getElementById('support-error');
+            okBox.classList.remove('visible');
+            errBox.classList.remove('visible');
+            try {
+                const res = await apiFetch('/api/support', {
+                    method: 'POST',
+                    body: JSON.stringify({
+                        name: document.getElementById('support-name').value.trim(),
+                        email: document.getElementById('support-email').value.trim(),
+                        subject: document.getElementById('support-subject').value.trim(),
+                        message: document.getElementById('support-message').value.trim()
+                    })
+                });
+                document.getElementById('support-subject').value = '';
+                document.getElementById('support-message').value = '';
+                okBox.textContent = `Ticket #${res.ticket.id} submitted! Our team will respond shortly.`;
+                okBox.classList.add('visible');
+                if (user && authToken) await openSupportPage();
+            } catch (error) {
+                errBox.textContent = error.message;
+                errBox.classList.add('visible');
+            }
+        });
+
+        // Toggle FAQ answers
+        function toggleFAQ(element) {
+            const answer = element.nextElementSibling;
+            if (answer && answer.tagName !== 'HR') {
+                answer.style.display = answer.style.display === 'none' ? 'block' : 'none';
+            }
+        }
+
+        // Scroll Animation
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('animated');
+                }
+            });
+        }, { threshold: 0.2 });
+
+        document.querySelectorAll('[data-animate]').forEach(el => {
+            observer.observe(el);
+        });
+
+        // Validate and fix broken menu images
+        function validateAndFixImages() {
+            const fallback = 'fallback.svg';
+            const urls = new Set();
+
+            for (const key in menuData) {
+                menuData[key].forEach(item => { if (item && item.img) urls.add(item.img); });
+            }
+
+            document.querySelectorAll('.card-img').forEach(div => {
+                const bg = div.style.backgroundImage || window.getComputedStyle(div).backgroundImage;
+                const m = bg && bg.match(/url\(["']?(.*?)["']?\)/);
+                if (m && m[1]) urls.add(m[1]);
+            });
+
+            urls.forEach(url => {
+                try {
+                    const img = new Image();
+                    img.onerror = () => {
+                        document.querySelectorAll(`img[src="${url}"]`).forEach(el => el.src = fallback);
+                        document.querySelectorAll('.card-img').forEach(div => {
+                            const bg = div.style.backgroundImage || window.getComputedStyle(div).backgroundImage;
+                            if (bg && bg.indexOf(url) !== -1) div.style.backgroundImage = `url('${fallback}')`;
+                        });
+                        for (const k in menuData) {
+                            menuData[k].forEach(item => { if (item.img === url) item.img = fallback; });
+                        }
+                    };
+                    img.src = url;
+                } catch (_e) { /* ignore */ }
+            });
+        }
+
+        // Initialize App
+        (async function initApp() {
+            updateAccountButton();
+            updateCartBadge();
+            await syncSession();
+            await loadRestaurants();
+            validateAndFixImages();
+        })();
+    </script>
+</body>
+</html>
